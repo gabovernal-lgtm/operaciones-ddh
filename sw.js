@@ -1,4 +1,4 @@
-const CACHE='operaciones-ddh-oficial-20261207-epf';
+const CACHE='operaciones-ddh-oficial-20261207-agua';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-ddh-realista-192.png','./icon-ddh-realista-512.png','./config.js'];
 self.addEventListener('install',e=>{
  self.skipWaiting();
