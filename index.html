@@ -114,6 +114,27 @@ body{background:linear-gradient(#fff,#f6faff)!important}
 .hd-filtros{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.hd-filtros label,.ah-grid label{display:block;font-weight:600;margin-bottom:6px}.hd-filtros input,.hd-filtros select,.ah-grid input,.ah-grid textarea,.ah-grid select{border:1px solid #b9cbe0;border-radius:6px;padding:9px;font:14px "Segoe UI",Arial;max-width:100%}.hd-resumen{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.hd-resumen>div{border:1px solid #cad7e3;padding:14px 20px;border-radius:10px;min-width:240px}.hd-resumen strong{display:block;font-size:24px}.hd-resumen span{display:block;margin-top:5px}.hd-cobrar{background:#fce4e4!important;color:#9c1919!important}.hd-pendiente{background:#fff2b2!important;color:#705100!important}.hd-totales{border-collapse:collapse;min-width:440px;margin-bottom:18px}.hd-totales caption{text-align:left;font-weight:700;margin-bottom:8px}.hd-totales td,.hd-totales th{padding:9px 15px;border-bottom:1px solid #d8e3ed;text-align:right}.hd-totales td:first-child,.hd-totales th:first-child{text-align:left}#view-horas .history-table{table-layout:auto;min-width:1150px}#view-horas .history-table th:nth-child(7){min-width:230px}#ahDialog{width:min(850px,94vw);max-height:90vh;border:1px solid #cad7e3;border-radius:14px;padding:24px;color:#172033}#ahDialog::backdrop{background:#071b36aa}.ah-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ah-grid textarea,.ah-grid select{width:100%}#ahDialog details{margin-top:20px}#ahDialog summary{cursor:pointer;font-weight:700;margin-bottom:14px}#ahMensaje{color:#9c1919}@media(max-width:650px){.ah-grid{grid-template-columns:1fr}.hd-filtros>div{width:100%}.hd-filtros select,.hd-filtros input{width:100%}.hd-resumen>div{width:100%;min-width:0}}
 .pd-bloques{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}.pd-bloques label{display:block;font-weight:700;color:#153f6d}.pd-bloques textarea{display:block;width:100%;margin-top:9px;min-height:125px;font-weight:400;line-height:1.5;resize:vertical}.pd-bloques .pd-criticas{color:#a82d36}.pd-criticas textarea{border-color:#dca8ad;background:#fff8f8}@media(max-width:760px){.pd-bloques{grid-template-columns:1fr;gap:18px}}
 .pd-dictar{margin-top:8px;font-size:13px}.pd-dictar[aria-pressed=true]{background:#b52f3e!important;color:white!important;border-color:#b52f3e!important}#pdVozEstado{color:#153f6d;font-weight:600}#pdVozAyuda{font-size:13px;color:#657483}
+#view-epf .epf-campos{border:0;padding:0;margin:0;min-width:0}
+#view-epf .epf-interno{display:flex;align-items:center;gap:16px}#view-epf .epf-interno>input{flex:1;min-width:0}
+#view-epf .epf-na{display:inline-flex;gap:8px;align-items:center;white-space:nowrap;font-size:1rem;font-weight:600;color:#153f6d}
+#view-epf .epf-na input{width:22px;height:22px;flex:none;margin:0}
+#view-epf .epf-avance{padding:14px 16px;background:#edf4fa;border-radius:10px;color:#153f6d;font-weight:600}
+#view-epf .epf-punto{border:1px solid #d6e0e9;border-radius:12px;padding:20px;margin:18px 0;background:#fff}
+#view-epf .epf-punto-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#view-epf .epf-punto h3{border:0;margin:6px 0 10px;padding:0;color:#153f6d;font-size:1.15rem}
+#view-epf .epf-ref{font-size:.875rem;color:#657483}
+#view-epf .epf-punto p{font-size:.95rem;line-height:1.5;margin:10px 0;color:#465968}
+#view-epf .epf-evidencia{background:#f4f8fb;padding:12px;border-radius:8px}
+#view-epf .epf-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#view-epf figure{margin:8px 0;border:1px solid #d6e0e9;border-radius:10px;overflow:hidden;background:#f5f7fa}
+#view-epf figure img{display:block;width:100%;height:240px;object-fit:contain}
+#view-epf figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;font-size:.875rem}
+#view-epf .epf-noaplica{padding:24px;text-align:center;background:#f1f4f7;color:#526b7e;border-radius:8px;font-weight:700}
+#view-epf .epf-cantidad{align-self:center;font-size:.875rem;color:#657483}
+#view-epf [disabled]{cursor:default;opacity:.65}
+#view-epf #epfMensaje{font-size:1rem;color:#153f6d;font-weight:600;white-space:pre-wrap}
+@media(max-width:600px){#view-epf .epf-punto{padding:14px}#view-epf .epf-fotos{grid-template-columns:1fr}#view-epf figure img{height:220px}#view-epf .epf-punto-head{align-items:flex-start}}
+
 </style>
 <script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
@@ -227,6 +248,7 @@ input:focus,textarea:focus,select:focus{outline-color:#f0df9e!important;border-c
 <button id="nav-flota" onclick="showView('flota')">Equipos Flota / Sondas</button>
 <button data-admin-only hidden id="nav-proyeccion" onclick="showView('proyeccion')">Proyección equipos</button>
 <button data-admin-only hidden id="nav-materiales" onclick="showView('materiales')">Materiales críticos</button>
+<button id="nav-epf" onclick="showView('epf')">Evidencias fotográficas EPF</button>
 <button id="nav-coronas" onclick="showView('coronas')">Rebaje de Coronas</button>
 <button data-admin-only hidden id="nav-horas" onclick="showView('horas')">Horas a descuento</button>
 <button id="nav-historial" onclick="showView('historial')">Historial</button>
@@ -251,6 +273,7 @@ input:focus,textarea:focus,select:focus{outline-color:#f0df9e!important;border-c
 <button class="home-card" onclick="showView('coronas')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14l-2 14H7zM5 6V3h3v3m3 0V2h3v4m3 0V3h3v3M7 11h10M8 15h8M9 20h6"/></svg></span><strong>Rebaje de Coronas</strong><span>Guardar registro y preparar correo sin PDF.</span></button>
 
 
+<button class="home-card" onclick="showView('epf')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="15" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l2-3h4l2 3"/></svg></span><strong>Evidencias fotográficas EPF</strong><span>Retroexcavadora o manipulador: 12 puntos y PDF.</span></button>
 <button data-admin-only hidden class="home-card" onclick="showView('horas')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span><strong>Horas a descuento</strong><span>Registro, revisión e historial por equipo.</span></button>
 </div>
 </div>
@@ -410,6 +433,18 @@ input:focus,textarea:focus,select:focus{outline-color:#f0df9e!important;border-c
 <div class="actions"><button class="btn btn-light" onclick="pdfProyeccion()">Generar PDF</button><button class="btn btn-blue" onclick="correoProyeccion()">Abrir correo para revisar</button><button class="btn btn-white" onclick="limpiarProyeccion()">Limpiar</button></div><small class="warn">Genera primero el PDF y luego adjúntalo manualmente al correo preparado por la aplicación.</small>
 </div>
 </section>
+
+<section id="view-epf" class="hidden"><div class="panel">
+<div class="module-head"><h2>Evidencias fotográficas EPF</h2><button class="btn btn-white" onclick="showView('home')">Volver al menú</button></div>
+<p>Completa los datos del equipo y los 12 puntos. En cada punto agrega 1 o 2 fotos, o marca N/A.</p>
+<form id="epfForm" onsubmit="epfGenerarPDF(event)" oninput="epfCambio()"><fieldset id="epfCampos" class="epf-campos">
+<div class="grid"><label for="epfTipo">Tipo de equipo</label><select id="epfTipo" required><option value="">Selecciona el equipo</option><option>Retroexcavadora</option><option>Manipulador telescópico</option></select>
+<label for="epfPatente">Patente</label><input id="epfPatente" required maxlength="20" placeholder="Ej.: ABCD12" style="text-transform:uppercase">
+<label for="epfInterno">Número interno</label><div class="epf-interno"><input id="epfInterno" required maxlength="30" placeholder="Número interno"><label class="epf-na"><input type="checkbox" id="epfInternoNA" onchange="epfAlternarInternoNA()">N/A</label></div></div>
+<p id="epfAvance" class="epf-avance" aria-live="polite"></p><div id="epfPuntos"></div>
+<div class="actions"><button id="epfGenerar" type="submit" class="btn btn-light">Generar PDF</button><button type="button" class="btn btn-white" onclick="epfNuevo()">Nuevo informe</button></div>
+</fieldset></form><p id="epfMensaje" role="status" aria-live="polite"></p>
+</div></section>
 
 <section id="view-materiales" class="hidden"><div class="panel">
 <div class="module-head"><h2>Control de Materiales Críticos</h2><button class="btn btn-white" onclick="showView('home')">← Volver</button></div>
@@ -578,13 +613,14 @@ function applyAdminVisibility(){document.querySelectorAll('[data-admin-only]').f
 function showView(v){
 if(['minuta','proyeccion','materiales','horas'].includes(v)&&!isAdmin()){alert('Acceso exclusivo para administradores');return}
 
-const views=["home","traslado","srm","devolucion","minuta","reparacion","flota","proyeccion","materiales","coronas","horas","historial","config"];
+const views=["epf","home","traslado","srm","devolucion","minuta","reparacion","flota","proyeccion","materiales","coronas","horas","historial","config"];
 views.forEach(x=>$("view-"+x)?.classList.toggle("hidden",x!==v));
-["traslado","srm","devolucion","minuta","reparacion","flota","proyeccion","materiales","coronas","horas","historial","config"].forEach(x=>$("nav-"+x)?.classList.toggle("active",x===v));
+["epf","traslado","srm","devolucion","minuta","reparacion","flota","proyeccion","materiales","coronas","horas","historial","config"].forEach(x=>$("nav-"+x)?.classList.toggle("active",x===v));
 if(v==="historial")cargarHistorial();
 if(v==="coronas")cargarCoronas();
 if(v==="horas")hdCargar();
 if(v==="materiales")cargarMateriales();
+if(v==="epf")epfAbrir();
 window.scrollTo({top:0,behavior:"smooth"});
 }
 function init(){
@@ -1782,7 +1818,7 @@ async function profileFetch(){
  const r=await fetch(AUTH_PROJECT_URL+'/rest/v1/ddh_profiles?select=id,email,role,status&id=eq.'+encodeURIComponent(authSession.user.id),{headers:{'apikey':AUTH_PUBLIC_KEY,'Authorization':'Bearer '+await validToken()}});
  if(!r.ok)throw new Error('No se pudo verificar el estado de autorización.');const rows=await r.json();return rows[0]||null;
 }
-function lockApp(message=''){hdLimpiarSesion();if($('ahDialog').open)$('ahDialog').close();ahContext=null;$('appShell').hidden=true;$('authScreen').hidden=false;$('adminPanel').hidden=true;$('adminToggle').hidden=true;authProfile=null;applyAdminVisibility();authMessage(message)}
+function lockApp(message=''){epfLimpiarSesion();hdLimpiarSesion();if($('ahDialog').open)$('ahDialog').close();ahContext=null;$('appShell').hidden=true;$('authScreen').hidden=false;$('adminPanel').hidden=true;$('adminToggle').hidden=true;authProfile=null;applyAdminVisibility();authMessage(message)}
 async function enterApp(){
  if(!authSession?.access_token)return lockApp();
  try{
@@ -2072,6 +2108,90 @@ async function ahEliminar(tabla,id){
  try{await rpc('ddh_pruebas_admin_historial',{p_tabla:tabla,p_id:String(id),p_version:r.updated_at,p_accion:'eliminar',p_datos:{}});await ahRecargar(tabla);alert('Registro eliminado del historial.')}
  catch(e){alert('No se pudo eliminar: '+e.message)}
 }
+
+// Evidencias EPF: fotografías procesadas en el dispositivo y exportadas al PDF.
+const EPF_PUNTOS=[
+ {codigo:'1.3',titulo:'Bloqueo y aislamiento',requisito:'Punto de bloqueo/aislamiento identificado del equipo de acuerdo con el Estándar de Aislamiento.',evidencia:'TAG(s) que permitan identificar los sistemas de desenergización de las fuentes de energía del vehículo y sus dispositivos para bloquear dichas fuentes (parada de emergencia).'},
+ {codigo:'1.4',titulo:'Vías de acceso y escape',requisito:'Vías de acceso a los equipos, pasos adecuados, barandas, escalones y facilidades de abordaje, incluyendo vías alternativas de escape para casos de emergencia.',evidencia:'Vías de acceso principales y de emergencia debidamente identificadas en el equipo.'},
+ {codigo:'1.5',titulo:'Prevención de colisiones',requisito:'Tecnología de ayuda para prevenir colisiones.',evidencia:'Sistemas, equipos, planes u otros que permitan prevenir colisiones de equipos (radio base).'},
+ {codigo:'1.9',titulo:'Limpiaparabrisas',requisito:'Limpiaparabrisas efectivos.',evidencia:'El limpiaparabrisas debe estar en funcionamiento en todo momento.'},
+ {codigo:'1.10',titulo:'Protección de partes móviles',requisito:'Protección efectiva en partes móviles accesibles, consistente con el Estándar para Protecciones de Equipos.',evidencia:'Listado de partes móviles del equipo y protecciones instaladas en todas las partes móviles con riesgo de atrapamiento.'},
+ {codigo:'1.11',titulo:'Identificación visible del equipo',requisito:'Números de tamaño visible a distancia en los equipos que permitan una clara y fácil identificación.',evidencia:'Placas de identificación, de acuerdo con lo indicado en el reglamento de carguío y transporte.'},
+ {codigo:'1.12',titulo:'Control de uso y bloqueo',requisito:'Sistemas de seguridad, bloqueo o advertencia para impedir la operación no autorizada del equipo; por ejemplo, bloqueo asignado por el supervisor o sistema Dispatch en el caso de la mina.',evidencia:'Sistema de control de uso del equipo, incluyendo autorizaciones (uso de candado de bloqueo en corta corriente).'},
+ {codigo:'2.3',titulo:'Detección y supresión de incendio',requisito:'Un sistema de detección y supresión de incendio capaz de ser activado tanto desde el piso como en la cabina.',evidencia:'Sistema de supresión de activación dual (cabina y piso) operativo. Ubicación de extintores.'},
+ {codigo:'2.4',titulo:'Radio bidireccional',requisito:'Radio bidireccional (no sostenida en la mano) u otras formas de comunicación.',evidencia:'Radiotransmisor base instalado en el equipo.'},
+ {codigo:'2.7',titulo:'Señales y alarmas de fallas',requisito:'Señales o alarmas que permitan advertir o verificar bloqueos, fallos, etc., para ser usadas al trabajar en la máquina.',evidencia:'Sistemas de identificación y alarma de fallas en el equipo.'},
+ {codigo:'',titulo:'Cinturones de seguridad',requisito:'Los cinturones de seguridad deben ser usados por todos los ocupantes.',evidencia:'Cinturón de 3 puntas para todos los asientos. Cualquier excepción debe ser justificada y autorizada (ver Anexo 2).'},
+ {codigo:'',titulo:'Estacionamiento e inmovilización',requisito:'Los estándares de estacionamiento deben incluir sistemas que permitan la inmovilización del equipo móvil de superficie (cuñas o uso de zanjas), sin olvidar los casos de detención por mantenimiento en caso de averías.',evidencia:'Plan de tráfico para equipos móviles de superficie: señalética, estacionamientos aculatados, uso de cuñas o zanjas.'}
+];
+let epfPuntos=EPF_PUNTOS.map(()=>({fotos:[],na:false,version:0,cargando:false})),epfSesion=0,epfProcesando=0,epfGenerando=false,epfDirty=false,epfRenderizado=false;
+function epfAutorizado(){return !!authSession?.user?.id&&authProfile?.status==='approved'}
+function epfAbrir(){if(!epfAutorizado())return;if(!epfRenderizado){$('epfPuntos').innerHTML=EPF_PUNTOS.map((_,i)=>'<article id="epfPunto'+i+'" class="epf-punto"></article>').join('');epfRenderizado=true;EPF_PUNTOS.forEach((_,i)=>epfPintar(i))}epfAvance()}
+function epfMensaje(texto){$('epfMensaje').textContent=texto}
+function epfCambio(){epfDirty=true}
+function epfAlternarInternoNA(){const na=$('epfInternoNA').checked;$('epfInterno').disabled=na;$('epfInterno').required=!na;epfCambio()}
+function epfPintar(i){
+ const p=EPF_PUNTOS[i],s=epfPuntos[i],bloqueado=s.cargando||epfGenerando,completo=s.fotos.length>=2;
+ $('epfPunto'+i).innerHTML='<div class="epf-punto-head"><div><span class="epf-ref">Punto '+(i+1)+' de 12'+(p.codigo?' · EPF '+p.codigo:'')+'</span><h3>'+esc(p.titulo)+'</h3></div><label class="epf-na"><input type="checkbox" id="epfNA'+i+'" '+(s.na?'checked ':'')+(epfGenerando?'disabled ':'')+'onchange="epfMarcarNA('+i+',this.checked)">N/A</label></div><p>'+esc(p.requisito)+'</p><p class="epf-evidencia"><strong>Evidencia:</strong> '+esc(p.evidencia)+'</p>'+
+ (s.na?'<div class="epf-noaplica">N/A · No aplica</div>':'<div class="epf-fotos">'+s.fotos.map((f,j)=>'<figure><img src="'+f.data+'" alt="Foto '+(j+1)+' de '+esc(p.titulo)+'"><figcaption>Foto '+(j+1)+' <button type="button" class="btn btn-white" '+(bloqueado?'disabled ':'')+'onclick="epfQuitarFoto('+i+','+j+')">Quitar</button></figcaption></figure>').join('')+'</div><div class="actions"><button type="button" class="btn btn-white" '+(bloqueado||completo?'disabled ':'')+'onclick="$(\'epfCamara'+i+'\').click()">Tomar foto</button><button type="button" class="btn btn-white" '+(bloqueado||completo?'disabled ':'')+'onclick="$(\'epfArchivo'+i+'\').click()">Elegir fotos</button><span class="epf-cantidad">'+(s.cargando?'Procesando fotos…':s.fotos.length+' de 2 fotos')+'</span></div><input hidden id="epfCamara'+i+'" type="file" accept="image/*" capture="environment" onchange="epfCargarFotos('+i+',this)"><input hidden id="epfArchivo'+i+'" type="file" accept="image/*" multiple onchange="epfCargarFotos('+i+',this)">');
+}
+function epfAvance(){const resueltos=epfPuntos.filter(s=>s.na||s.fotos.length>0).length,fotos=epfPuntos.reduce((n,s)=>n+(s.na?0:s.fotos.length),0),na=epfPuntos.filter(s=>s.na).length;$('epfAvance').textContent=resueltos+' de 12 puntos completos · '+fotos+' fotos · '+na+' N/A';$('epfGenerar').disabled=epfGenerando||epfProcesando>0;$('epfCampos').disabled=epfGenerando}
+function epfMarcarNA(i,na){if(epfGenerando||!epfAutorizado())return;epfPuntos[i].na=na;epfPuntos[i].version++;epfDirty=true;epfPintar(i);epfAvance();epfMensaje('')}
+function epfQuitarFoto(i,j){if(epfGenerando||epfPuntos[i].cargando||!epfAutorizado())return;epfPuntos[i].fotos.splice(j,1);epfPuntos[i].version++;epfDirty=true;epfPintar(i);epfAvance()}
+function epfComprimirFoto(file){
+ return new Promise((resolve,reject)=>{
+  if(!file||file.size>25*1024*1024)return reject(Error('Cada foto puede pesar hasta 25 MB.'));
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{try{const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)throw Error('La imagen no tiene dimensiones válidas.');const escala=Math.min(1,1600/Math.max(w,h)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*escala));canvas.height=Math.max(1,Math.round(h*escala));const ctx=canvas.getContext('2d');if(!ctx)throw Error('No se pudo procesar la foto.');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);const data=canvas.toDataURL('image/jpeg',0.82);resolve({data,w:canvas.width,h:canvas.height});canvas.width=canvas.height=1}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('No se pudo abrir la imagen. Usa una foto JPG, PNG o WebP.'))};img.src=url;
+ });
+}
+async function epfCargarFotos(i,input){
+ const files=Array.from(input.files||[]);input.value='';if(!epfAutorizado()||epfGenerando||!files.length)return;
+ const s=epfPuntos[i];if(s.na||s.cargando)return;if(files.length+s.fotos.length>2){epfMensaje('El punto '+(i+1)+' admite máximo 2 fotos. Quita una foto antes de reemplazarla.');return}
+ const sesion=epfSesion,version=++s.version,owner=authSession.user.id;s.cargando=true;epfProcesando++;epfPintar(i);epfAvance();epfMensaje('');
+ try{for(const file of files){const foto=await epfComprimirFoto(file);if(sesion!==epfSesion||version!==s.version||!epfAutorizado()||authSession.user.id!==owner||s.na)return;s.fotos.push(foto);epfDirty=true;epfPintar(i)}}
+ catch(e){if(sesion===epfSesion&&epfAutorizado())epfMensaje('Punto '+(i+1)+': '+e.message)}
+ finally{if(sesion===epfSesion){s.cargando=false;epfProcesando--;epfPintar(i);epfAvance()}}
+}
+function epfFechaISO(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
+function epfValidarInforme(informe){
+ if(!['Retroexcavadora','Manipulador telescópico'].includes(informe.tipo))throw Error('Selecciona el tipo de equipo.');
+ if(!informe.patente.trim())throw Error('Ingresa la patente.');if(!informe.interno.trim())throw Error('Ingresa el número interno o marca N/A.');
+ if(informe.items.length!==12)throw Error('El informe debe incluir los 12 puntos.');
+ const faltan=[];informe.items.forEach((s,i)=>{if(!s.na&&(s.fotos.length<1||s.fotos.length>2))faltan.push(i+1)});if(faltan.length)throw Error('Agrega 1 o 2 fotos, o marca N/A, en los puntos: '+faltan.join(', ')+'.');
+}
+function epfCrearPDF(informe){
+ epfValidarInforme(informe);const d=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+ d.setProperties({title:'Evidencias EPF - '+informe.patente,subject:informe.tipo+' · '+informe.interno,creator:'Operaciones DDH',author:informe.autor||'Geotec'});
+ const fotoEnCaja=(foto,x,y,w,h)=>{d.setFillColor(246,248,250);d.setDrawColor(213,222,232);d.roundedRect(x,y,w,h,2,2,'FD');const k=Math.min((w-4)/foto.w,(h-4)/foto.h),fw=foto.w*k,fh=foto.h*k;d.addImage(foto.data,'JPEG',x+(w-fw)/2,y+(h-fh)/2,fw,fh,undefined,'FAST')};
+ EPF_PUNTOS.forEach((p,i)=>{
+  if(i)d.addPage();const s=informe.items[i];
+  d.setFillColor(21,63,109);d.rect(0,0,210,26,'F');d.setFillColor(242,197,59);d.rect(0,26,210,2,'F');d.setFont('helvetica','bold');d.setFontSize(15);d.setTextColor(255,255,255);d.text('GEOTEC | EVIDENCIAS EPF',14,12);d.setFontSize(9);d.setFont('helvetica','normal');d.text('Equipos de apoyo · Registro fotográfico',14,19);
+  const campos=[['TIPO DE EQUIPO',informe.tipo],['PATENTE',informe.patente],['NÚMERO INTERNO',informe.interno]];
+  campos.forEach(([label,value],j)=>{const x=14+j*62;d.setTextColor(100,115,130);d.setFontSize(7.5);d.text(label,x,35);d.setTextColor(23,32,51);d.setFontSize(j===0?10:11);d.setFont('helvetica','bold');d.text(value,x,42);d.setFont('helvetica','normal')});
+  d.setFontSize(8);d.setTextColor(100,115,130);d.text('Fecha: '+fechaCorta(informe.fecha),14,49);d.text('Punto '+(i+1)+' de 12'+(p.codigo?' | EPF '+p.codigo:''),196,49,{align:'right'});
+  d.setFillColor(232,240,246);d.roundedRect(14,55,182,12,2,2,'F');d.setTextColor(21,63,109);d.setFont('helvetica','bold');d.setFontSize(12);d.text(p.titulo,18,63);
+  let y=74;d.setFont('helvetica','normal');d.setTextColor(42,53,64);d.setFontSize(9);const requisito=d.splitTextToSize(p.requisito,182);d.text(requisito,14,y,{lineHeightFactor:1.3});y+=requisito.length*4.2+3;
+  d.setFont('helvetica','bold');d.setTextColor(21,63,109);d.text('Evidencia objetiva',14,y);y+=5;d.setFont('helvetica','normal');d.setTextColor(65,77,88);const evidencia=d.splitTextToSize(p.evidencia,182);d.text(evidencia,14,y,{lineHeightFactor:1.3});y+=evidencia.length*4.2+5;
+  const top=Math.max(113,y),alto=279-top;
+  if(s.na){d.setFillColor(241,244,247);d.setDrawColor(212,222,232);d.roundedRect(14,top,182,alto,3,3,'FD');d.setFont('helvetica','bold');d.setFontSize(27);d.setTextColor(89,108,125);d.text('N/A',105,top+alto/2-2,{align:'center'});d.setFont('helvetica','normal');d.setFontSize(12);d.text('No aplica',105,top+alto/2+8,{align:'center'})}
+  else{const separacion=9,h=(alto-separacion*(s.fotos.length-1))/s.fotos.length;s.fotos.forEach((foto,j)=>{fotoEnCaja(foto,14,top+j*(h+separacion),182,h);if(s.fotos.length===2){d.setTextColor(100,115,130);d.setFontSize(8);d.text('Foto '+(j+1)+' de 2',14,top+j*(h+separacion)+h+3)}})}
+  d.setDrawColor(216,224,233);d.line(14,285,196,285);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(100,115,130);const autor=d.splitTextToSize('Operaciones DDH'+(informe.autor?' | '+informe.autor:''),150);d.text(autor[0],14,291);d.text((i+1)+' / 12',196,291,{align:'right'});
+ });return d;
+}
+async function epfGenerarPDF(ev){
+ ev?.preventDefault();if(!epfAutorizado()||epfGenerando)return;if(epfProcesando){epfMensaje('Espera a que termine el procesamiento de las fotos.');return}if(!$('epfForm').reportValidity())return;
+ const owner=authSession.user.id,sesion=epfSesion,informe={tipo:$('epfTipo').value,patente:$('epfPatente').value.trim().toUpperCase(),interno:$('epfInternoNA').checked?'N/A':$('epfInterno').value.trim(),fecha:epfFechaISO(),autor:authSession.user.email||'',items:epfPuntos.map(s=>({na:s.na,fotos:s.na?[]:s.fotos.slice()}))};
+ try{epfValidarInforme(informe)}catch(e){epfMensaje(e.message);return}
+ if(!pdfReady()){epfMensaje('No se cargó el generador PDF. Revisa la conexión y actualiza la app.');return}
+ epfGenerando=true;epfAvance();epfMensaje('Generando PDF…');
+ try{await new Promise(r=>setTimeout(r,30));if(sesion!==epfSesion||!epfAutorizado()||owner!==authSession.user.id)return;const d=epfCrearPDF(informe);const nombre='EVIDENCIAS_EPF_'+informe.tipo.replace(/[^A-Za-z0-9]/g,'_')+'_'+informe.patente.replace(/[^A-Z0-9-]/g,'_')+'_'+informe.fecha+'.pdf';d.save(nombre);epfDirty=false;epfMensaje('PDF generado con los 12 puntos.')}
+ catch(e){epfMensaje('No se pudo generar el PDF: '+e.message)}finally{if(sesion===epfSesion){epfGenerando=false;epfAvance()}}
+}
+function epfLimpiarSesion(){epfSesion++;epfProcesando=0;epfGenerando=false;epfDirty=false;epfPuntos=EPF_PUNTOS.map(()=>({fotos:[],na:false,version:0,cargando:false}));epfRenderizado=false;$('epfForm').reset();$('epfInterno').disabled=false;$('epfInterno').required=true;$('epfPuntos').textContent='';epfMensaje('');epfAvance()}
+function epfNuevo(){if(epfGenerando||epfProcesando)return;if(epfDirty&&!confirm('¿Limpiar los datos y fotos del informe actual?'))return;epfLimpiarSesion();epfAbrir()}
+window.addEventListener('beforeunload',e=>{if(epfDirty){e.preventDefault();e.returnValue=''}});
 
 init();
 showView("home");
