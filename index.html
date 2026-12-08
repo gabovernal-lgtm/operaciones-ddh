@@ -136,6 +136,7 @@ body{background:linear-gradient(#fff,#f6faff)!important}
 @media(max-width:600px){#view-epf .epf-punto{padding:14px}#view-epf .epf-fotos{grid-template-columns:1fr}#view-epf figure img{height:220px}#view-epf .epf-punto-head{align-items:flex-start}}
 
 .session-perfil{font-size:13px;font-weight:700;color:#153f6d;background:#fff2c8;border-radius:6px;padding:5px 9px}.session-perfil:empty{display:none}.admin-role-select{padding:9px;border:1px solid #b8c5d1;border-radius:6px;font:inherit;margin:3px 8px 3px 0;max-width:180px}#adminRows button{margin:3px 5px 3px 0}
+.epf-correos{margin:18px 0;padding:16px;border:1px solid #d6e0e9;border-radius:10px;background:#f6f9fc}.epf-correos summary{color:#153f6d;font-size:1rem;font-weight:700;cursor:pointer}.epf-correos p{font-size:.9rem;color:#526b7e}#epfCorreoEstado{white-space:pre-wrap}
 </style>
 <script src="./config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
@@ -438,13 +439,18 @@ input:focus,textarea:focus,select:focus{outline-color:#f0df9e!important;border-c
 <section id="view-epf" class="hidden"><div class="panel">
 <div class="module-head"><h2>Evidencias fotográficas EPF</h2><button data-ddh-view="home" class="btn btn-white" onclick="showView('home')">Volver al menú</button></div>
 <p>Completa los datos del equipo y los 12 puntos. En cada punto agrega 1 o 2 fotos, o marca N/A.</p>
+<details id="epfCorreos" class="epf-correos"><summary>Destinatarios exclusivos del informe EPF</summary><p>Estos correos se usan solo para Evidencias EPF y se guardan en tu cuenta.</p><div class="grid">
+<label for="cParaEPF">Para EPF</label><input id="cParaEPF" type="text" inputmode="email" placeholder="Correos separados por ; o coma">
+<label for="cCCEPF">CC EPF</label><input id="cCCEPF" type="text" inputmode="email" placeholder="Opcional">
+</div><div class="actions"><button id="epfGuardarCorreosBtn" type="button" class="btn btn-white" onclick="epfGuardarDestinatarios()">Guardar destinatarios EPF</button></div><p id="epfCorreoEstado" role="status" aria-live="polite"></p></details>
+
 <form id="epfForm" onsubmit="epfGenerarPDF(event)" oninput="epfCambio()"><fieldset id="epfCampos" class="epf-campos">
 <div class="grid"><label for="epfTipo">Tipo de equipo</label><select id="epfTipo" required><option value="">Selecciona el equipo</option><option>Retroexcavadora</option><option>Manipulador telescópico</option></select>
 <label for="epfPatente">Patente</label><input id="epfPatente" required maxlength="20" placeholder="Ej.: ABCD12" style="text-transform:uppercase">
 <label for="epfInterno">Número interno</label><div class="epf-interno"><input id="epfInterno" required maxlength="30" placeholder="Número interno"><label class="epf-na"><input type="checkbox" id="epfInternoNA" onchange="epfAlternarInternoNA()">N/A</label></div></div>
 <p id="epfAvance" class="epf-avance" aria-live="polite"></p><div id="epfPuntos"></div>
-<div class="actions"><button id="epfGenerar" type="submit" class="btn btn-light">Generar PDF</button><button type="button" class="btn btn-white" onclick="epfNuevo()">Nuevo informe</button></div>
-</fieldset></form><p id="epfMensaje" role="status" aria-live="polite"></p>
+<div class="actions"><button id="epfGenerar" type="submit" class="btn btn-light">Generar PDF</button><button type="button" class="btn btn-blue" onclick="epfPrepararCorreo()">Preparar correo</button><button type="button" class="btn btn-white" onclick="epfNuevo()">Nuevo informe</button></div>
+</fieldset></form><p class="note">Genera el PDF y adjúntalo manualmente al correo antes de enviarlo.</p><p id="epfMensaje" role="status" aria-live="polite"></p>
 </div></section>
 
 <section id="view-materiales" class="hidden"><div class="panel">
@@ -651,11 +657,11 @@ $("rFotos").addEventListener("change",function(){if(this.files.length>6){alert("
 $("fFotos").addEventListener("change",function(){if(this.files.length>6){alert("Puede seleccionar un máximo de 6 fotografías.");this.value="";}});
 if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
 }
-const CORREO_CAMPOS={cPara:"ddh_para",cCC:"ddh_cc",cParaMateriales:"ddh_para_materiales",cCCMateriales:"ddh_cc_materiales",cParaMinuta:"ddh_para_minuta",cCCMinuta:"ddh_cc_minuta",cParaReparacion:"ddh_para_reparacion",cCCReparacion:"ddh_cc_reparacion",cParaCoronas:"ddh_para_coronas",cCCCoronas:"ddh_cc_coronas",cParaFlota:"ddh_para_flota",cCCFlota:"ddh_cc_flota"};
+const CORREO_CAMPOS={cPara:"ddh_para",cCC:"ddh_cc",cParaMateriales:"ddh_para_materiales",cCCMateriales:"ddh_cc_materiales",cParaMinuta:"ddh_para_minuta",cCCMinuta:"ddh_cc_minuta",cParaReparacion:"ddh_para_reparacion",cCCReparacion:"ddh_cc_reparacion",cParaCoronas:"ddh_para_coronas",cCCCoronas:"ddh_cc_coronas",cParaFlota:"ddh_para_flota",cCCFlota:"ddh_cc_flota",cParaEPF:"ddh_para_epf",cCCEPF:"ddh_cc_epf"};
 function correoConfigKey(){return "ddh_pruebas_correo_"+authSession.user.id}
 function aplicarCorreoConfig(datos){for(const id of Object.keys(CORREO_CAMPOS))$(id).value=typeof datos[id]==="string"?datos[id]:""}
 async function correoConfigRequest(method="GET",body){
- const r=await fetch(AUTH_PROJECT_URL+"/rest/v1/ddh_pruebas_correo_config"+(method==="GET"?"?select=destinatarios&user_id=eq."+encodeURIComponent(authSession.user.id):"?on_conflict=user_id"),{method,headers:{...authHeaders(),Authorization:"Bearer "+await validToken(),Prefer:"resolution=merge-duplicates,return=minimal"},...(body?{body:JSON.stringify(body)}:{})});
+ const r=await fetch(AUTH_PROJECT_URL+"/rest/v1/ddh_pruebas_correo_config"+(method==="GET"?"?select=destinatarios&user_id=eq."+encodeURIComponent(authSession.user.id):"?on_conflict=user_id"),{method,cache:"no-store",headers:{...authHeaders(),Authorization:"Bearer "+await validToken(),Prefer:"resolution=merge-duplicates,return=minimal"},...(body?{body:JSON.stringify(body)}:{})});
  if(!r.ok)throw new Error("No se pudo sincronizar la configuración ("+r.status+").");
  const text=await r.text();return text?JSON.parse(text):null;
 }
@@ -2187,10 +2193,10 @@ async function epfGenerarPDF(ev){
  try{epfValidarInforme(informe)}catch(e){epfMensaje(e.message);return}
  if(!pdfReady()){epfMensaje('No se cargó el generador PDF. Revisa la conexión y actualiza la app.');return}
  epfGenerando=true;epfAvance();epfMensaje('Generando PDF…');
- try{await new Promise(r=>setTimeout(r,30));if(sesion!==epfSesion||!epfAutorizado()||owner!==authSession.user.id)return;const d=epfCrearPDF(informe);const nombre='EVIDENCIAS_EPF_'+informe.tipo.replace(/[^A-Za-z0-9]/g,'_')+'_'+informe.patente.replace(/[^A-Z0-9-]/g,'_')+'_'+informe.fecha+'.pdf';d.save(nombre);epfDirty=false;epfMensaje('PDF generado con los 12 puntos.')}
+ try{await new Promise(r=>setTimeout(r,30));if(sesion!==epfSesion||!epfAutorizado()||owner!==authSession.user.id)return;const d=epfCrearPDF(informe);const nombre='EVIDENCIAS_EPF_'+informe.tipo.replace(/[^A-Za-z0-9]/g,'_')+'_'+informe.patente.replace(/[^A-Z0-9-]/g,'_')+'_'+informe.fecha+'.pdf';d.save(nombre);epfUltimoPDF={owner,tipo:informe.tipo,patente:informe.patente,interno:informe.interno,fecha:informe.fecha,nombre};epfDirty=false;epfMensaje('PDF generado con los 12 puntos.')}
  catch(e){epfMensaje('No se pudo generar el PDF: '+e.message)}finally{if(sesion===epfSesion){epfGenerando=false;epfAvance()}}
 }
-function epfLimpiarSesion(){epfSesion++;epfProcesando=0;epfGenerando=false;epfDirty=false;epfPuntos=EPF_PUNTOS.map(()=>({fotos:[],na:false,version:0,cargando:false}));epfRenderizado=false;$('epfForm').reset();$('epfInterno').disabled=false;$('epfInterno').required=true;$('epfPuntos').textContent='';epfMensaje('');epfAvance()}
+function epfLimpiarSesion(){epfUltimoPDF=null;$('epfCorreoEstado').textContent='';epfSesion++;epfProcesando=0;epfGenerando=false;epfDirty=false;epfPuntos=EPF_PUNTOS.map(()=>({fotos:[],na:false,version:0,cargando:false}));epfRenderizado=false;$('epfForm').reset();$('epfInterno').disabled=false;$('epfInterno').required=true;$('epfPuntos').textContent='';epfMensaje('');epfAvance()}
 function epfNuevo(){if(epfGenerando||epfProcesando)return;if(epfDirty&&!confirm('¿Limpiar los datos y fotos del informe actual?'))return;epfLimpiarSesion();epfAbrir()}
 window.addEventListener('beforeunload',e=>{if(epfDirty){e.preventDefault();e.returnValue=''}});
 
@@ -2242,6 +2248,38 @@ async function adminLoad(){
   }
   $('adminMessage').textContent=users.length+' usuario(s) registrado(s).';
  }catch(e){if(isAdmin()&&authSession?.user?.id===owner)$('adminMessage').textContent='No fue posible consultar los usuarios: '+e.message}
+}
+
+// Destinatarios exclusivos de EPF, sincronizados con la configuración de cada cuenta.
+let epfUltimoPDF=null;
+function epfDatosCorreos(){return {cParaEPF:normalizarDestinatarios(val('cParaEPF')),cCCEPF:normalizarDestinatarios(val('cCCEPF'))}}
+async function epfGuardarDestinatarios(){
+ if(!epfAutorizado())return false;
+ if(correoConfigGuardando){$('epfCorreoEstado').textContent='Espera a que termine el guardado en curso.';return false}
+ let exclusivos;try{exclusivos=epfDatosCorreos()}catch(e){$('epfCorreoEstado').textContent=e.message;return false}
+ const owner=authSession.user.id,key=correoConfigKey();correoConfigGuardando=true;$('epfGuardarCorreosBtn').disabled=true;$('epfCorreoEstado').textContent='Guardando destinatarios EPF…';
+ try{
+  const rows=await correoConfigRequest();if(!epfAutorizado()||authSession.user.id!==owner)return false;
+  let local={};try{local=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  const guardados=rows[0]?.destinatarios||local;
+  const datos={...guardados,...exclusivos};
+  await correoConfigRequest('POST',{user_id:owner,destinatarios:datos,updated_at:new Date().toISOString()});
+  if(!epfAutorizado()||authSession.user.id!==owner)return false;
+  localStorage.setItem(key,JSON.stringify(datos));$('cParaEPF').value=exclusivos.cParaEPF;$('cCCEPF').value=exclusivos.cCCEPF;
+  $('epfCorreoEstado').textContent='Destinatarios EPF guardados en tu cuenta.';return true;
+ }catch(e){if(epfAutorizado()&&authSession.user.id===owner)$('epfCorreoEstado').textContent='No se guardaron los destinatarios: '+e.message+' Tus cambios siguen en los campos.';return false}
+ finally{correoConfigGuardando=false;$('epfGuardarCorreosBtn').disabled=false}
+}
+function epfPrepararCorreo(){
+ if(!epfAutorizado()||epfGenerando||epfProcesando)return;
+ let correos;try{correos=epfDatosCorreos()}catch(e){$('epfCorreos').open=true;$('epfCorreoEstado').textContent=e.message;return}
+ if(!correos.cParaEPF){$('epfCorreos').open=true;$('epfCorreoEstado').textContent='Agrega al menos un destinatario en Para EPF.';$('cParaEPF').focus();return}
+ if(!epfUltimoPDF||epfUltimoPDF.owner!==authSession.user.id||epfDirty){epfMensaje('Genera primero el PDF actualizado y luego prepara el correo.');return}
+ const p=epfUltimoPDF,subject='EVIDENCIAS EPF - '+p.tipo+' - '+p.patente;
+ const body='Estimados,\n\nAdjunto informe de evidencias fotográficas EPF del siguiente equipo:\n\nTipo de equipo: '+p.tipo+'\nPatente: '+p.patente+'\nNúmero interno: '+p.interno+'\nFecha: '+fechaCorta(p.fecha)+'\n\nSaludos,\nOPERACIONES DDH';
+ epfMensaje('Correo preparado. Adjunta el archivo '+p.nombre+' antes de enviarlo.');
+ const para=correos.cParaEPF.split(';').map(x=>x.trim()).join(','),cc=correos.cCCEPF.split(';').map(x=>x.trim()).filter(Boolean).join(',');
+ window.location.href='mailto:'+encodeURIComponent(para)+'?cc='+encodeURIComponent(cc)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 
 init();
